@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Новый расчёт{% endblock %}
+{% block content %}
+<h1>Добавить расчёт для {{ client.name }}</h1>
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="revenue" class="form-label">Доход</label>
+        <input type="number" step="0.01" class="form-control" id="revenue" name="revenue" required>
+    </div>
+    <div class="mb-3">
+        <label for="expenses" class="form-label">Расходы</label>
+        <input type="number" step="0.01" class="form-control" id="expenses" name="expenses" required>
+    </div>
+    <div class="mb-3">
+        <label for="tax_rate" class="form-label">Ставка налога (%)</label>
+        <input type="number" step="0.01" class="form-control" id="tax_rate" name="tax_rate" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Рассчитать</button>
+</form>
+{% endblock %}

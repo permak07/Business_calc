@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Мои проекты{% endblock %}
+{% block content %}
+<h1>Мои проекты</h1>
+<a href="{% url 'project_create' %}" class="btn btn-primary mb-3">Новый проект</a> <!-- нужно добавить урл -->
+<ul class="list-group">
+    {% for project in projects %}
+    <li class="list-group-item">
+        <a href="{% url 'project_detail' project.pk %}">{{ project.name }}</a>
+        <small class="text-muted">(создан {{ project.created_at|date:"d.m.Y" }})</small>
+    </li>
+    {% empty %}
+    <li class="list-group-item">У вас пока нет проектов.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

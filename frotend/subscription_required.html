@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Требуется подписка{% endblock %}
+{% block content %}
+<h1>Доступно только по подписке</h1>
+<p>Для использования этой функции необходимо оформить платную подписку.</p>
+<a href="{% url 'create_payment' %}" class="btn btn-success">Оформить подписку</a>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }}{% endblock %}
+{% block content %}
+<h1>{{ project.name }}</h1>
+<p>Дата создания: {{ project.created_at }}</p>
+<h2>Клиенты</h2>
+<a href="{% url 'client_list' project.pk %}" class="btn btn-secondary mb-3">Управление клиентами</a>
+<!-- здесь можно вывести список клиентов кратко -->
+{% endblock %}
